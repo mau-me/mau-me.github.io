@@ -1,10 +1,10 @@
 +++
 title = "About"
-description = "Meet Mauricio Souza, a software developer focused on back-end development."
+description = "Meet Mauricio Menezes, a software developer focused on back-end development."
 aliases = ["about-us", "about-hugo", "contact"]
 +++
 
-My name is Mauricio Souza. I am a software developer with a passion for creating innovative solutions. I have experience in various programming languages and frameworks, and I enjoy working mainly with back-end development.
+My name is Mauricio Menezes. I am a software developer with a passion for creating innovative solutions. I have experience in various programming languages and frameworks, and I enjoy working mainly with back-end development.
 
 I am constantly learning and exploring new technologies to stay up-to-date with the latest industry trends. In my free time, I enjoy sharing my knowledge with the developer community.
 

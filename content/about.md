@@ -1,11 +1,11 @@
 +++
 title = "Sobre Mim"
-description = "Conheça Mauricio Souza, desenvolvedor de software com foco em back-end e interesse em cloud e dados."
+description = "Conheça Mauricio Menezes, desenvolvedor de software com foco em back-end e interesse em cloud e dados."
 date = "2019-02-28"
 aliases = ["about-us", "about-hugo", "contact"]
 +++
 
-Olá! Meu nome é Mauricio Souza e sou um desenvolvedor de software apaixonado por criar soluções inovadoras. Tenho experiência em várias linguagens de programação e frameworks e gosto de trabalhar principalmente com desenvolvimento de back-end.
+Olá! Meu nome é Mauricio Menezes e sou um desenvolvedor de software apaixonado por criar soluções inovadoras. Tenho experiência em várias linguagens de programação e frameworks e gosto de trabalhar principalmente com desenvolvimento de back-end.
 
 Além da programação, também tenho interesse em cloud e dados. Sempre estou em busca de aprender novas tecnologias e aprimorar minhas habilidades para me manter atualizado com as últimas tendências do setor. No meu tempo livre, gosto de compartilhar meu conhecimento com a comunidade de desenvolvedores.
 

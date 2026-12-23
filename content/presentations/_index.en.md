@@ -5,4 +5,4 @@ url = "presentations"
 draft = false
 +++
 
-Presentations by Mauricio Souza on technology, the environment and quality of life, with slides and supporting material.
+Presentations by Mauricio Menezes on technology, the environment and quality of life, with slides and supporting material.
