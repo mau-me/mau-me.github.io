@@ -5,4 +5,4 @@ url = "apresentacoes"
 draft = false
 +++
 
-Aqui você pode adicionar uma breve descrição para a página principal de apresentações.
+Apresentações de Mauricio Souza sobre tecnologia, meio ambiente e qualidade de vida, com slides e materiais complementares.

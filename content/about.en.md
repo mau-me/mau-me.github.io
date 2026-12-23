@@ -1,6 +1,6 @@
 +++
 title = "About"
-description = "Hugo, the world's fastest framework for building websites"
+description = "Meet Mauricio Souza, a software developer focused on back-end development."
 aliases = ["about-us", "about-hugo", "contact"]
 +++
 

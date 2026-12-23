@@ -16,14 +16,16 @@
   </header>
   <ul class="presentations-list">
     {{- range .Paginator.Pages -}}
+    {{- $title := .Title -}}
     <li class="presentation-item">
       <a href="{{ .Params.externalLink | safeURL }}" target="_blank" rel="noopener" class="presentation-link">
         {{ with .Params.featuredImage }}
-        <img src="{{ . | relURL }}" alt="{{ $.Title }} cover" class="presentation-cover" />
+        <img src="{{ . | relURL }}" alt="{{ $title }}" class="presentation-cover" />
         {{ end }}
         <h2 class="presentation-title">{{ .Title }}</h2>
         <p class="presentation-description">{{ .Description }}</p>
       </a>
+      <a href="{{ .RelPermalink }}" class="presentation-details" aria-label="{{ i18n "presentation_details" }}: {{ .Title }}">{{ i18n "presentation_details" }}</a>
     </li>
     {{- end -}}
   </ul>

@@ -26,6 +26,10 @@ body.colorscheme-dark {
   padding: 0;
 }
 
+.container.list ul li.presentation-item {
+  flex-direction: column; /* O tema usa flex em linha nos itens de lista */
+}
+
 .presentation-item {
   background-color: #fff; /* Fundo do cartão */
   border: 1px solid #ddd;
@@ -72,6 +76,12 @@ body.colorscheme-dark {
     -webkit-box-orient: vertical;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+
+  .presentation-details {
+    align-self: flex-start;
+    margin: auto 1rem 1rem; /* Alinha o link na base do cartão */
+    font-size: 1.4rem;
   }
 }
 

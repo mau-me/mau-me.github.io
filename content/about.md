@@ -1,9 +1,8 @@
 +++
 title = "Sobre Mim"
-description = "Hugo, the world's fastest framework for building websites"
+description = "Conheça Mauricio Souza, desenvolvedor de software com foco em back-end e interesse em cloud e dados."
 date = "2019-02-28"
 aliases = ["about-us", "about-hugo", "contact"]
-author = "Hugo Authors"
 +++
 
 Olá! Meu nome é Mauricio Souza e sou um desenvolvedor de software apaixonado por criar soluções inovadoras. Tenho experiência em várias linguagens de programação e frameworks e gosto de trabalhar principalmente com desenvolvimento de back-end.

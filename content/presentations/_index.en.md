@@ -5,4 +5,4 @@ url = "presentations"
 draft = false
 +++
 
-Here you can add a brief description for the main presentations page.
+Presentations by Mauricio Souza on technology, the environment and quality of life, with slides and supporting material.
