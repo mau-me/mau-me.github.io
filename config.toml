@@ -1,4 +1,4 @@
-baseURL = "https://maume.tech/"
+baseURL = "https://mau-me.github.io/"
 title = "Maume"
 theme = "hugo-coder"
 languageCode = "pt-br"
