@@ -5,6 +5,8 @@ languageCode = "pt-br"
 defaultContentLanguage = "pt-br"
 paginate = 20
 enableEmoji = true
+# O site não usa categorias, tags, séries nem autores
+disableKinds = ["taxonomy", "term"]
 
 [markup.highlight]
 noClasses = false
@@ -108,12 +110,6 @@ customRemoteJS = []
 # prefetchsrc = ["'self'"]
 # # connect-src directive – defines valid targets for to XMLHttpRequest (AJAX), WebSockets or EventSource
 # connectsrc = ["'self'", "https://www.google-analytics.com"]
-
-[taxonomies]
-category = "categories"
-series = "series"
-tag = "tags"
-author = "authors"
 
 [[params.social]]
 name = "LinkedIn"
