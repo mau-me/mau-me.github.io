@@ -1,6 +1,7 @@
 +++
 title = "O Poder da Visão Computacional Multimodal"
 slug = "afropython-conf-2025"
+translationKey = "presentation-afropython"
 date = "2025-06-16"
 description = "Sistema de OCR com visão computacional e LLMs para capturar texto de placas de veículos em vídeos."
 featuredImage = "/images/presentations/afropython.png"

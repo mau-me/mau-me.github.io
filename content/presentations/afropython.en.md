@@ -1,6 +1,7 @@
 +++
 title = "The Power of Computer Vision Multi-Modal"
 slug = "afropython-conf-2025-en"
+translationKey = "presentation-afropython"
 date = "2025-06-16"
 description = "OCR system that uses computer vision and LLMs to capture text from license plates obtained through videos."
 featuredImage = "/images/presentations/afropython.png"

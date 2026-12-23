@@ -1,6 +1,7 @@
 +++
 title = "Docker: Have a development environment ready in minutes"
 slug = "docker-en"
+translationKey = "presentation-docker"
 date = "2024-06-15"
 description = "How Docker can be used to create consistent and reproducible development environments in minutes."
 featuredImage = "/images/presentations/docker.png"

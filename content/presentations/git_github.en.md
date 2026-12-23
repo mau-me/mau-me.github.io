@@ -2,6 +2,7 @@
 title = "Git and GitHub: Collaborating and Version Control"
 date = "2024-11-16"
 slug = "git-github-en"
+translationKey = "presentation-git-github"
 description = "This presentation explores how Git and GitHub can be used to improve collaboration and version control."
 featuredImage = "/images/presentations/git_github.png"
 externalLink = "/presentations/git_github.html"

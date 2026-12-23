@@ -1,6 +1,7 @@
 +++
 title = "Poluição Hídrica"
 slug = "poluicao-hidrica"
+translationKey = "presentation-poluicao-hidrica"
 date = "2025-11-03"
 description = "Poluição Hídrica e seus Impactos na Saúde Pública"
 featuredImage = "/images/presentations/poluicao_hidrica.png"

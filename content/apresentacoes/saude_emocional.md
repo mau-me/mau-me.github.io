@@ -1,6 +1,7 @@
 +++
 title = "Saúde Emocional e Qualidade de Vida"
 slug = "saude-emocional"
+translationKey = "presentation-saude-emocional"
 date = "2025-10-12"
 description = "Qualidade de Vida e o Trabalho Policial Militar: Uma Análise sobre os Desafios e Impactos na Saúde do Profissional"
 featuredImage = "/images/presentations/saude_emocional.png"

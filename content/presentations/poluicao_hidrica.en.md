@@ -1,6 +1,7 @@
 +++
 title = "Water Pollution"
 slug = "poluicao-hidrica-en"
+translationKey = "presentation-poluicao-hidrica"
 date = "2025-11-03"
 description = "Water Pollution and its Impacts on Public Health"
 featuredImage = "/images/presentations/poluicao_hidrica.png"
