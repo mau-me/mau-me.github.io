@@ -1,3 +1,0 @@
-AddType application/x-httpd-php htm
-AddType application/x-httpd-php html
-Options All -Indexes

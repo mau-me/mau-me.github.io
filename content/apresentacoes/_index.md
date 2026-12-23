@@ -2,6 +2,7 @@
 title = "Minhas Apresentações"
 translationKey = "presentations-section"
 url = "apresentacoes"
+type = "presentations" # Usa layouts/presentations/list.html
 draft = false
 +++
 
