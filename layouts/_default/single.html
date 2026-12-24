@@ -1,4 +1,5 @@
 {{ define "main" }}
-{{ partial "site/head.html" (dict "h" .Title "p" .Params.intro) }}
-<section class="wrap prose">{{ .Content }}</section>
+{{ partial "site/prompt.html" (dict "cmd" (partial "site/cmd.html" .)) }}
+<h1>{{ .Title }}</h1>
+<div class="prose">{{ .Content }}</div>
 {{ end }}

@@ -1,13 +1,16 @@
-# Experiência e formação mostradas na página inicial, em Sobre e em Currículo.
-jobs:
-  - pt: { when: "Desde julho de 2024", title: "Renova Soluções em Tecnologia", text: "Desenvolvedor backend. Arquitetura de microsserviços, padrões de projeto adotados em toda a empresa e mentoria técnica. C#, .NET, Oracle e SQL Server." }
-    en: { when: "Since July 2024", title: "Renova Soluções em Tecnologia", text: "Backend developer. Microservice architecture, company-wide design patterns and technical mentoring. C#, .NET, Oracle and SQL Server." }
-  - pt: { when: "2019 a 2020", title: "Sinqia", text: "Desenvolvedor backend no setor financeiro. APIs RESTful, consultas SQL complexas e regras de processamento bancário." }
-    en: { when: "2019 to 2020", title: "Sinqia", text: "Backend developer in the financial sector. RESTful APIs, complex SQL queries and bank processing rules." }
-  - pt: { when: "2017 a 2018", title: "Universidade do Estado da Bahia", text: "Portal de publicações científicas do departamento e administração dos bancos MySQL." }
-    en: { when: "2017 to 2018", title: "Bahia State University", text: "The department’s scientific publications portal and administration of its MySQL databases." }
-education:
-  - pt: { when: "2025 a 2027", title: "Mestrado em Ciência da Computação, UFBA", text: "Otimização de algoritmos aplicados à instalação de usinas eólicas." }
-    en: { when: "2025 to 2027", title: "Master’s in Computer Science, UFBA", text: "Optimization algorithms applied to the siting of wind farms." }
-  - pt: { when: "2013 a 2023", title: "Bacharelado em Sistemas de Informação, UNEB", text: "TCC: modelo de machine learning para análise de sequências virais do SARS‑CoV‑2." }
-    en: { when: "2013 to 2023", title: "Bachelor’s in Information Systems, UNEB", text: "Final project: a machine learning model to analyze SARS‑CoV‑2 viral sequences." }
+# Trajetória, da mais recente para a mais antiga. kind: work (trabalho) ou study (formação).
+- kind: work
+  pt: { when: "Desde julho de 2024", title: "Renova Soluções em Tecnologia", text: "Desenvolvedor backend. Arquitetura de microsserviços, padrões de projeto adotados em toda a empresa e mentoria técnica. C#, .NET, Oracle e SQL Server." }
+  en: { when: "Since July 2024", title: "Renova Soluções em Tecnologia", text: "Backend developer. Microservice architecture, company-wide design patterns and technical mentoring. C#, .NET, Oracle and SQL Server." }
+- kind: study
+  pt: { when: "2025 a 2027", title: "Mestrado em Ciência da Computação, UFBA", text: "Otimização de algoritmos aplicados à instalação de usinas eólicas." }
+  en: { when: "2025 to 2027", title: "Master’s in Computer Science, UFBA", text: "Optimization algorithms applied to the siting of wind farms." }
+- kind: study
+  pt: { when: "2013 a 2023", title: "Bacharelado em Sistemas de Informação, UNEB", text: "TCC: modelo de machine learning para análise de sequências virais do SARS-CoV-2." }
+  en: { when: "2013 to 2023", title: "Bachelor’s in Information Systems, UNEB", text: "Final project: a machine learning model to analyze SARS-CoV-2 viral sequences." }
+- kind: work
+  pt: { when: "2019 a 2020", title: "Sinqia", text: "Desenvolvedor backend no setor financeiro. APIs RESTful, consultas SQL complexas e regras de processamento bancário." }
+  en: { when: "2019 to 2020", title: "Sinqia", text: "Backend developer in the financial sector. RESTful APIs, complex SQL queries and bank processing rules." }
+- kind: work
+  pt: { when: "2017 a 2018", title: "Universidade do Estado da Bahia", text: "Portal de publicações científicas do departamento e administração dos bancos MySQL." }
+  en: { when: "2017 to 2018", title: "Bahia State University", text: "The department’s scientific publications portal and administration of its MySQL databases." }

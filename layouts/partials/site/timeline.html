@@ -1,5 +1,0 @@
-{{/* Recebe dict "items" (de data/resume.yaml) e "lang" */}}
-{{ $k := slicestr .lang 0 2 }}
-<ul class="time">{{ range .items }}{{ with index . $k }}
-  <li><span class="when">{{ .when }}</span><div><h3>{{ .title }}</h3><p>{{ .text }}</p></div></li>{{ end }}{{ end }}
-</ul>

@@ -1,0 +1,16 @@
+{{/* Linha de comando e os dados que ela consulta */}}
+<div class="shell" hidden>
+  <p class="try"><span class="dim">{{ i18n "try_label" }}</span> {{ range split (i18n "chips") "," }}<button type="button" data-cmd="{{ . }}">{{ . }}</button> {{ end }}</p>
+  <div id="log" role="log" aria-live="polite"></div>
+</div>
+<form id="cli" hidden autocomplete="off"><label for="in"><span class="ps1" aria-hidden="true">{{ i18n "user" }}@maume:<i>~</i>$ </span><span class="sr">{{ i18n "input_label" }}</span></label><input id="in" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="{{ i18n "placeholder" }}"></form>
+{{ $files := slice }}
+{{ range .Site.Menus.main }}{{ $files = $files | append (dict "f" (default (urlize .Name) .Params.file) "n" .Name "u" (.URL | relLangURL) "c" (default "" .Params.cmd)) }}{{ end }}
+{{ $talks := slice }}
+{{ range (where .Site.RegularPages "Params.externalLink" "!=" nil).ByDate.Reverse }}
+{{ $talks = $talks | append (dict "id" (path.BaseName .Params.externalLink) "title" .Title "event" (default "" .Params.event) "year" .Date.Year "slides" .Params.slides "featured" (cond (eq .Params.featured true) 1 0) "u" .RelPermalink "s" (.Params.externalLink | relURL)) }}
+{{ end }}
+{{ $t := dict }}
+{{ range slice "user" "rows" "open_slides" "col_title" "col_event" "col_year" "col_slides" "t_unknown" "t_nofile" "t_column" "t_table" "t_syntax" "t_open" "t_which" "t_sudo" "t_net" "h_ls" "h_cat" "h_cd" "h_open" "h_sql" "h_git" "h_pdf" "h_wind" "h_lang" "h_clear" }}{{ $t = merge $t (dict . (i18n .)) }}{{ end }}
+{{ $other := "" }}{{ range (default .Site.Home.Translations .Translations) }}{{ $other = .RelPermalink }}{{ end }}
+<script type="application/json" id="data">{{ dict "t" $t "files" $files "talks" $talks "home" .Site.Home.RelPermalink "other" $other "pdf" (.Site.GetPage "/resume").Params.pdf "intro" (i18n "home_intro") "author" .Site.Params.author "en" (eq .Site.Language.Lang "en") | jsonify | safeJS }}</script>

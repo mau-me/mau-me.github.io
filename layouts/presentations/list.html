@@ -1,6 +1,10 @@
 {{ define "main" }}
-{{ partial "site/head.html" (dict "h" .Title "p" .Content) }}
-<section class="wrap">{{ range .RegularPages.GroupByDate "2006" }}
-  <div class="year"><h2>{{ .Key }}</h2><ul class="talks">{{ range .Pages }}{{ partial "site/talk.html" . }}{{ end }}</ul></div>{{ end }}
-</section>
+{{ partial "site/prompt.html" (dict "cmd" (partial "site/cmd.html" .)) }}
+<h1>{{ .Title }}</h1>
+<p class="lede">{{ .Content | plainify }}</p>
+<div class="split wide">
+  <div>{{ partial "site/table.html" .RegularPages.ByDate.Reverse }}
+  <p class="sqltry"><span class="dim">{{ i18n "sql_hint" }}</span> <button class="lnk" type="button" data-cmd="{{ i18n "sql_try" }}">{{ i18n "sql_try" }}</button></p></div>
+  {{ range first 1 .RegularPages.ByDate.Reverse }}<div class="preview" aria-hidden="true"><img class="cover" id="preview" src="{{ partial "site/coverurl.html" . }}" width="1200" height="675" alt=""></div>{{ end }}
+</div>
 {{ end }}

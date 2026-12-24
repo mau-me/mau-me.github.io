@@ -2,61 +2,129 @@
 other = "Pular para o conteúdo"
 [nav_label]
 other = "Principal"
-[theme_toggle]
-other = "Alternar tema claro e escuro"
 [switch_language]
 other = "Switch to English"
-[presentations]
-other = "Apresentações"
 [presentation_details]
 other = "Ver detalhes"
 [open_slides]
 other = "Abrir slides"
+[slides_n]
+other = "{n} slides"
 [written_part]
 other = "Ler a parte escrita"
 [slide_cover]
 other = "Capa dos slides"
 [all_presentations]
 other = "Todas as apresentações"
-[see_presentations]
-other = "Ver apresentações"
 [download_resume]
 other = "Baixar currículo"
 [download_pdf]
 other = "Baixar em PDF"
 [full_resume]
 other = "Ver currículo completo"
-[experience]
-other = "Experiência"
-[education]
-other = "Formação"
+[work]
+other = "trabalho"
+[study]
+other = "formação"
 [portrait]
 other = "Foto de Mauricio Menezes"
 [not_found]
 other = "Página não encontrada"
 [not_found_text]
-other = "O endereço pode ter mudado. As apresentações, o currículo e o contato continuam no menu."
+other = "O endereço pode ter mudado. Tudo o que existe aqui está no menu, ou digite ajuda."
 [go_home]
 other = "Ir para o início"
-[since_to]
-other = "a"
+[home]
+other = "início"
+[user]
+other = "visitante"
 [home_intro]
 other = "Desenvolvedor backend em Salvador. O que aprendo vira palestra para a comunidade: Docker, Git, visão computacional."
-[wind_captured]
-other = "da energia aproveitada"
+[col_title]
+other = "titulo"
+[col_event]
+other = "evento"
+[col_year]
+other = "ano"
+[col_slides]
+other = "slides"
+[rows]
+other = "({n} linhas)"
+[sql_home]
+other = "select titulo, evento, ano, slides from palestras where destaque = 1;"
+[sql_hint]
+other = "A consulta é de verdade. Experimente:"
+[sql_try]
+other = "select titulo, slides from palestras where slides > 30 order by slides desc;"
+[log_home]
+other = "git log --graph -2 curriculo"
+[try_label]
+other = "Digite um comando ou toque em um:"
+[chips]
+other = "ajuda,ls,git log,vento,idioma"
+[input_label]
+other = "Linha de comando"
+[wind_cmd]
+other = "./vento"
+[wind_title]
+other = "Campo de vento interativo"
 [wind_help]
-other = "Este vento vem do meu mestrado, sobre algoritmos que posicionam turbinas eólicas. Arraste uma turbina ou gire o vento: atrás de cada uma o ar fica mais lento, e quem está ali gera menos. É uma simulação simplificada."
+other = "Do meu mestrado: algoritmos que posicionam turbinas eólicas. Arraste uma turbina; em rosa, o ar que ela deixa mais lento. Simulação simplificada."
+[wind_energy]
+other = "energia"
 [wind_from]
-other = "Vento de"
+other = "vento"
+[wind_turn]
+other = "Girar vento"
 [wind_optimize]
 other = "Otimizar posições"
 [wind_optimizing]
 other = "Otimizando"
 [wind_pause]
-other = "Pausar vento"
+other = "Pausar"
 [wind_resume]
-other = "Retomar vento"
+other = "Retomar"
 [wind_turbine]
 other = "Turbina {n}, recebe {p}% do vento. Use as setas para mover."
 [wind_names]
 other = "norte,nordeste,leste,sudeste,sul,sudoeste,oeste,noroeste"
+[t_unknown]
+other = "{x}: comando não encontrado. Digite ajuda para ver a lista."
+[t_nofile]
+other = "{x}: arquivo não encontrado. Digite ls para ver o que existe."
+[t_column]
+other = "a coluna \"{x}\" não existe. Colunas: titulo, evento, ano, slides, id, destaque."
+[t_table]
+other = "a tabela \"{x}\" não existe. A única tabela é palestras."
+[t_syntax]
+other = "erro de sintaxe. Exemplo: select titulo from palestras where ano = 2025;"
+[t_open]
+other = "Abrindo {x} em outra aba."
+[t_which]
+other = "Qual apresentação? Use: abrir docker. Opções: {x}."
+[t_sudo]
+other = "visitante não está no arquivo sudoers."
+[t_net]
+other = "Não foi possível carregar {x}. Verifique a conexão e tente de novo."
+[h_ls]
+other = "lista o que há no site"
+[h_cat]
+other = "mostra uma página aqui mesmo"
+[h_cd]
+other = "vai para uma página"
+[h_open]
+other = "abre os slides de uma apresentação"
+[h_sql]
+other = "consulta as apresentações"
+[h_git]
+other = "mostra a trajetória"
+[h_pdf]
+other = "abre o currículo em PDF"
+[h_wind]
+other = "vai para o campo de vento"
+[h_lang]
+other = "troca o idioma"
+[h_clear]
+other = "limpa a tela"
+[placeholder]
+other = "digite ajuda"

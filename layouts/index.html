@@ -1,37 +1,34 @@
 {{ define "main" }}
-{{ $talks := where .Site.RegularPages "Params.externalLink" "!=" nil }}
-{{ $best := (where $talks "Params.featured" true).ByDate.Reverse }}
-{{ $list := .Site.GetPage "/apresentacoes" }}{{ if not $list }}{{ $list = .Site.GetPage "/presentations" }}{{ end }}
+{{ $best := (where .Site.RegularPages "Params.featured" true).ByDate.Reverse }}
 {{ $resume := .Site.GetPage "/resume" }}
-<div class="hero" id="hero"><canvas aria-hidden="true"></canvas><div class="wrap">
-  <div class="intro">
-    {{ partial "site/avatar.html" (dict "page" . "class" "avatar") }}
-    <h1>{{ .Site.Params.author }}</h1>
-    <p>{{ i18n "home_intro" }}</p>
-    <div class="row"><a class="btn" href="{{ $list.RelPermalink }}">{{ i18n "see_presentations" }}</a><a class="btn ghost" href="{{ $resume.Params.pdf }}" target="_blank" rel="noopener">{{ i18n "download_resume" }}</a></div>
-  </div>
-  <div class="field" id="field"></div>
-  <div class="panel">
-    <div class="yield"><b><output id="yield">0</output>%</b><span>{{ i18n "wind_captured" }}</span></div>
-    <p>{{ i18n "wind_help" }}</p>
-    <label for="wind"><span>{{ i18n "wind_from" }} <output id="deg"></output></span><input id="wind" type="range" min="0" max="355" step="5" value="90"></label>
-    <div class="row"><button class="btn" id="opt" type="button">{{ i18n "wind_optimize" }}</button><button class="btn ghost" id="pause" type="button">{{ i18n "wind_pause" }}</button></div>
-  </div>
-</div></div>
-<section class="wrap"><h2>{{ i18n "presentations" }}</h2>
-  {{ with index $best 0 }}
-  <div class="lead">
-    <a href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "site/cover.html" (dict "page" . "sizes" "(max-width: 860px) 100vw, 660px" "lazy" true) }}</a>
-    <div class="stack"><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Description }}</p>{{ partial "site/meta.html" . }}
-      <div class="row"><a class="btn" href="{{ .Params.externalLink | relURL }}" target="_blank" rel="noopener" aria-label="{{ i18n "open_slides" }}: {{ .Title }}">{{ i18n "open_slides" }}</a><a href="{{ .RelPermalink }}" aria-label="{{ i18n "presentation_details" }}: {{ .Title }}">{{ i18n "presentation_details" }}</a></div></div>
-  </div>
-  {{ end }}
-  <ul class="talks">{{ range after 1 $best }}{{ partial "site/talk.html" . }}{{ end }}</ul>
-  <p class="more"><a href="{{ $list.RelPermalink }}">{{ i18n "all_presentations" }}</a></p>
+<div class="panes">
+  <section class="pane who">
+    {{ partial "site/prompt.html" (dict "cmd" "whoami" "class" "type") }}
+    <div class="reveal">
+      {{ partial "site/avatar.html" (dict "page" . "class" "avatar") }}
+      <h1>{{ .Site.Params.author }}</h1>
+      <p class="intro">{{ i18n "home_intro" }}</p>
+      <p class="row"><a class="btn" href="{{ $resume.Params.pdf }}" target="_blank" rel="noopener">{{ i18n "download_resume" }}</a>
+      {{ range .Site.Params.social }}{{ if in (slice "Email" "GitHub" "LinkedIn") .name }}<a href="{{ .url | safeURL }}">{{ .name }}</a> {{ end }}{{ end }}</p>
+    </div>
+  </section>
+  <section class="pane wind" id="wind" aria-label="{{ i18n "wind_title" }}">
+    {{ partial "site/prompt.html" (dict "cmd" (i18n "wind_cmd")) }}
+    <div class="field" id="field"><canvas aria-hidden="true"></canvas></div>
+    <p class="meter"><span>{{ i18n "wind_energy" }} <span id="bar" aria-hidden="true"></span> <output id="yield"></output></span> <span>{{ i18n "wind_from" }} <output id="deg"></output></span></p>
+    <p class="row"><button class="btn" id="opt" type="button">{{ i18n "wind_optimize" }}</button><button class="lnk" id="turn" type="button">{{ i18n "wind_turn" }}</button><button class="lnk" id="pause" type="button">{{ i18n "wind_pause" }}</button></p>
+    <p class="dim note">{{ i18n "wind_help" }}</p>
+  </section>
+</div>
+<section class="block">
+  {{ partial "site/prompt.html" (dict "cmd" (i18n "sql_home")) }}
+  {{ partial "site/table.html" $best }}
+  {{ range first 1 $best }}<p><a href="{{ .CurrentSection.RelPermalink }}">{{ i18n "all_presentations" }}</a></p>{{ end }}
 </section>
-<section class="wrap"><h2>{{ i18n "experience" }}</h2>
-  {{ partial "site/timeline.html" (dict "items" (first 2 .Site.Data.resume.jobs) "lang" .Site.Language.Lang) }}
-  <p class="more"><a href="{{ $resume.RelPermalink }}">{{ i18n "full_resume" }}</a></p>
+<section class="block">
+  {{ partial "site/prompt.html" (dict "cmd" (i18n "log_home")) }}
+  {{ partial "site/log.html" (dict "items" (first 2 .Site.Data.resume) "lang" .Site.Language.Lang) }}
+  <p><a href="{{ $resume.RelPermalink }}">{{ i18n "full_resume" }}</a></p>
 </section>
 {{ end }}
 {{ define "scripts" }}

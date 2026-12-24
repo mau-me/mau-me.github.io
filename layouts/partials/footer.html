@@ -1,4 +1,0 @@
-<footer><div class="wrap">
-  <span>© {{ .Site.Params.since }} {{ i18n "since_to" }} {{ now.Year }} {{ .Site.Params.author }}</span>
-  {{ range where .Site.Params.social "name" "Email" }}<a href="{{ .url | safeURL }}">{{ strings.TrimPrefix "mailto:" .url }}</a>{{ end }}
-</div></footer>

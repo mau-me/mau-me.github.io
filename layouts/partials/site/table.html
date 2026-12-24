@@ -1,0 +1,13 @@
+{{/* Tabela no estilo psql. Recebe uma lista de apresentações */}}
+<table class="sql">
+  <thead><tr><th>{{ i18n "col_title" }}</th><th>{{ i18n "col_event" }}</th><th>{{ i18n "col_year" }}</th><th>{{ i18n "col_slides" }}</th></tr></thead>
+  <tbody>{{ range . }}
+    <tr data-cover="{{ partial "site/coverurl.html" . }}">
+      <td data-l="{{ i18n "col_title" }}"><a href="{{ .RelPermalink }}">{{ .Title }}</a></td>
+      <td data-l="{{ i18n "col_event" }}">{{ .Params.event }}</td>
+      <td data-l="{{ i18n "col_year" }}">{{ .Date.Year }}</td>
+      <td data-l="{{ i18n "col_slides" }}"><a href="{{ .Params.externalLink | relURL }}" target="_blank" rel="noopener" aria-label="{{ i18n "open_slides" }}: {{ .Title }}">{{ .Params.slides }}</a></td>
+    </tr>{{ end }}
+  </tbody>
+</table>
+<p class="dim">{{ replace (i18n "rows") "{n}" (len .) }}</p>

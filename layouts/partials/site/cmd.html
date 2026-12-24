@@ -1,0 +1,4 @@
+{{- $c := printf "cat %s.md" (path.Base .RelPermalink) -}}
+{{- $p := . -}}
+{{- range .Site.Menus.main }}{{ if eq (.URL | relLangURL) $p.RelPermalink }}{{ with .Params.cmd }}{{ $c = . }}{{ end }}{{ end }}{{ end -}}
+{{- return $c -}}

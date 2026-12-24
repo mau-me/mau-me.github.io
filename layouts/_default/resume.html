@@ -1,5 +1,7 @@
 {{ define "main" }}
-{{ partial "site/head.html" (dict "h" .Title "p" .Content "actions" (slice (dict "url" .Params.pdf "text" (i18n "download_pdf")))) }}
-<section class="wrap"><h2>{{ i18n "experience" }}</h2>{{ partial "site/timeline.html" (dict "items" .Site.Data.resume.jobs "lang" .Site.Language.Lang) }}</section>
-<section class="wrap"><h2>{{ i18n "education" }}</h2>{{ partial "site/timeline.html" (dict "items" .Site.Data.resume.education "lang" .Site.Language.Lang) }}</section>
+{{ partial "site/prompt.html" (dict "cmd" (partial "site/cmd.html" .)) }}
+<h1>{{ .Title }}</h1>
+<p class="lede">{{ .Content | plainify }}</p>
+<p class="row"><a class="btn" href="{{ .Params.pdf }}" target="_blank" rel="noopener">{{ i18n "download_pdf" }}</a></p>
+{{ partial "site/log.html" (dict "items" .Site.Data.resume "lang" .Site.Language.Lang) }}
 {{ end }}

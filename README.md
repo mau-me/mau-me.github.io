@@ -44,9 +44,14 @@ O site fica em <http://localhost:1313/>. Use `hugo server -D` para ver também o
 | `layouts/` | Templates das páginas |
 | `i18n/` | Textos traduzidos dos layouts |
 | `assets/css/site.css` | Estilos |
+| `assets/js/terminal.js` | Linha de comando: comandos, SQL e autocompletar |
 | `assets/js/wind.js` | Campo de vento da página inicial |
 | `static/` | Slides, capas, fontes e ícones |
 | `PRODUCT.md` | Público e objetivos do site |
+
+## Terminal
+
+Cada página é a saída de um comando. O menu do `config.toml` define, em `params`, o comando mostrado (`cmd`) e o nome do arquivo que `ls`, `cat` e `cd` aceitam (`file`). Um item novo no menu já aparece no terminal. Os textos dos comandos ficam em `i18n/`.
 
 ## Deploy
 

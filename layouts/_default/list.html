@@ -1,6 +1,7 @@
 {{ define "main" }}
-{{ partial "site/head.html" (dict "h" .Title "p" .Params.intro) }}
-<section class="wrap prose">{{ .Content }}
+{{ partial "site/prompt.html" (dict "cmd" "ls") }}
+<h1>{{ .Title }}</h1>
+<div class="prose">{{ .Content }}
   <ul>{{ range .Pages }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
-</section>
+</div>
 {{ end }}

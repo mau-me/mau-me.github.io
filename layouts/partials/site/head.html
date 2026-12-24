@@ -1,9 +1,0 @@
-{{/* Faixa de título. Recebe dict "h" título, "p" texto opcional, "actions" lista de dict url/text/ghost */}}
-<div class="head"><div class="wrap">
-  <h1>{{ .h }}</h1>
-  {{ with .p }}<p>{{ . | plainify }}</p>{{ end }}
-  {{ with .actions }}<div class="row">
-    {{ range . }}<a class="btn{{ if .ghost }} ghost{{ end }}" href="{{ .url | safeURL }}" target="_blank" rel="noopener">{{ .text }}</a>
-    {{ end }}
-  </div>{{ end }}
-</div></div>

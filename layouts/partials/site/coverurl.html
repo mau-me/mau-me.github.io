@@ -1,0 +1,1 @@
+{{- $u := "" -}}{{- with .Params.featuredImage }}{{ with resources.Get (printf "covers/%s" (path.Base .)) }}{{ $u = (.Resize "1200x webp q82").RelPermalink }}{{ end }}{{ end -}}{{- return $u -}}

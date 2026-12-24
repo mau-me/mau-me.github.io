@@ -1,5 +1,7 @@
 {{ define "main" }}
-{{ partial "site/head.html" (dict "h" .Title "p" .Params.intro) }}
-<section class="wrap split">{{ partial "site/avatar.html" (dict "page" . "class" "face") }}<div class="prose">{{ .Content }}</div></section>
-<section class="wrap"><h2>{{ i18n "education" }}</h2>{{ partial "site/timeline.html" (dict "items" .Site.Data.resume.education "lang" .Site.Language.Lang) }}</section>
+{{ partial "site/prompt.html" (dict "cmd" (partial "site/cmd.html" .)) }}
+<div class="split">
+  <div><h1>{{ .Title }}</h1><p class="lede">{{ .Params.intro }}</p><div class="prose">{{ .Content }}</div></div>
+  {{ partial "site/avatar.html" (dict "page" . "class" "face") }}
+</div>
 {{ end }}

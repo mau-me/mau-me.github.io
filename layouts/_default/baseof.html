@@ -3,17 +3,11 @@
 <head>
   <title>{{ block "title" . }}{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}{{ end }}</title>
   {{ partial "head/meta-tags.html" . }}
+  <meta name="theme-color" content="#190b26">
   <link rel="canonical" href="{{ .Permalink }}">
   {{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
   {{ end }}
-  <link rel="preload" href="{{ "fonts/anybody.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{{ "fonts/hanken-grotesk.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-  <script>
-    (function (r) {
-      r.classList.add('js');
-      try { var t = localStorage.getItem('colorscheme'); if (t === 'dark' || t === 'light') r.dataset.theme = t; } catch (e) {}
-    })(document.documentElement);
-  </script>
+  <link rel="preload" href="{{ "fonts/martian-mono.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
   {{ $css := resources.Get "css/site.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
   {{ partial "head/custom-icons.html" . }}
@@ -22,9 +16,11 @@
 <body>
   <a class="skip" href="#main">{{ i18n "skip" }}</a>
   {{ partial "header.html" . }}
-  <main id="main" tabindex="-1">{{ block "main" . }}{{ end }}</main>
-  {{ partial "footer.html" . }}
-  {{ $js := resources.Get "js/site.js" | minify | fingerprint }}
+  <main id="main" tabindex="-1">
+    <div id="out">{{ block "main" . }}{{ end }}</div>
+    {{ partial "site/shell.html" . }}
+  </main>
+  {{ $js := resources.Get "js/terminal.js" | minify | fingerprint }}
   <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
   {{ block "scripts" . }}{{ end }}
 </body>

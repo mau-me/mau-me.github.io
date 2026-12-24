@@ -1,9 +1,10 @@
 {{ define "main" }}
-{{ partial "site/head.html" (dict "h" .Title "p" .Content) }}
-<section class="wrap"><ul class="contact">
-  {{ $social := .Site.Params.social }}
-  {{ range (where $social "name" "Email") | append (where $social "name" "!=" "Email") }}
-  <li><a href="{{ .url | safeURL }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }}><strong>{{ .name }}</strong><span>{{ .url | replaceRE "^(mailto:|https?://(www\\.)?)" "" | strings.TrimSuffix "/" }}</span></a></li>
-  {{ end }}
-</ul></section>
+{{ partial "site/prompt.html" (dict "cmd" (partial "site/cmd.html" .)) }}
+<h1>{{ .Title }}</h1>
+<p class="lede">{{ .Content | plainify }}</p>
+{{ $social := .Site.Params.social }}
+{{ $all := (where $social "name" "Email") | append (where $social "name" "!=" "Email") }}
+<ul class="json">{{ range $i, $s := $all }}
+  <li><a href="{{ .url | safeURL }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }}><b>{{ .name | lower }}</b><span>{{ .url | replaceRE "^(mailto:|https?://(www\\.)?)" "" | strings.TrimSuffix "/" }}</span></a>{{ if lt (add $i 1) (len $all) }}<i aria-hidden="true">,</i>{{ end }}</li>{{ end }}
+</ul>
 {{ end }}

@@ -177,11 +177,13 @@ languageName = ":us:"
 [[languages.en.menu.main]]
 name = "About"
 weight = 1
+params = { file = "about.md", cmd = "cat about.md" }
 url = "about/"
 
 [[languages.en.menu.main]]
 name = "Presentations"
 weight = 2
+params = { file = "talks", cmd = "select title, event, year, slides from talks;" }
 url = "presentations/"
 
 # [[languages.en.menu.main]]
@@ -197,11 +199,13 @@ url = "presentations/"
 [[languages.en.menu.main]]
 name = "Resume"
 weight = 4
+params = { file = "resume", cmd = "git log --graph resume" }
 url = "resume/"
 
 [[languages.en.menu.main]]
 name = "Contact"
 weight = 5
+params = { file = "contact.json", cmd = "cat contact.json" }
 url = "contact/"
 
 [languages.pt-br]
@@ -217,11 +221,13 @@ keywords = "blog,desenvolvedor,pessoal"
 [[languages.pt-br.menu.main]]
 name = "Sobre"
 weight = 1
+params = { file = "sobre.md", cmd = "cat sobre.md" }
 url = "about/"
 
 [[languages.pt-br.menu.main]]
 name = "Apresentações"
 weight = 2
+params = { file = "palestras", cmd = "select titulo, evento, ano, slides from palestras;" }
 url = "apresentacoes/"
 
 # [[languages.pt-br.menu.main]]
@@ -237,9 +243,11 @@ url = "apresentacoes/"
 [[languages.pt-br.menu.main]]
 name = "Currículo"
 weight = 4
+params = { file = "curriculo", cmd = "git log --graph curriculo" }
 url = "resume/"
 
 [[languages.pt-br.menu.main]]
 name = "Contato"
 weight = 5
+params = { file = "contato.json", cmd = "cat contato.json" }
 url = "contact/"
