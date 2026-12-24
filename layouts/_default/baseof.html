@@ -3,7 +3,7 @@
 <head>
   <title>{{ block "title" . }}{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}{{ end }}</title>
   {{ partial "head/meta-tags.html" . }}
-  <meta name="theme-color" content="#190b26">
+  <meta name="theme-color" content="#141820">
   <link rel="canonical" href="{{ .Permalink }}">
   {{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
   {{ end }}
