@@ -11,6 +11,6 @@
 {{ $talks = $talks | append (dict "id" (path.BaseName .Params.externalLink) "title" .Title "event" (default "" .Params.event) "year" .Date.Year "slides" .Params.slides "featured" (cond (eq .Params.featured true) 1 0) "u" .RelPermalink "s" (.Params.externalLink | relURL)) }}
 {{ end }}
 {{ $t := dict }}
-{{ range slice "user" "rows" "open_slides" "col_title" "col_event" "col_year" "col_slides" "t_unknown" "t_nofile" "t_column" "t_table" "t_syntax" "t_open" "t_which" "t_sudo" "t_net" "h_ls" "h_cat" "h_cd" "h_open" "h_sql" "h_git" "h_pdf" "h_wind" "h_lang" "h_clear" }}{{ $t = merge $t (dict . (i18n .)) }}{{ end }}
+{{ range slice "user" "rows" "open_slides" "col_title" "col_event" "col_year" "col_slides" "t_unknown" "t_nofile" "t_column" "t_table" "t_syntax" "t_open" "t_which" "t_sudo" "t_net" "h_ls" "h_cat" "h_cd" "h_open" "h_sql" "h_git" "h_pdf" "h_lang" "h_clear" }}{{ $t = merge $t (dict . (i18n .)) }}{{ end }}
 {{ $other := "" }}{{ range (default .Site.Home.Translations .Translations) }}{{ $other = .RelPermalink }}{{ end }}
 <script type="application/json" id="data">{{ dict "t" $t "files" $files "talks" $talks "home" .Site.Home.RelPermalink "other" $other "pdf" (.Site.GetPage "/resume").Params.pdf "intro" (i18n "home_intro") "author" .Site.Params.author "en" (eq .Site.Language.Lang "en") | jsonify | safeJS }}</script>

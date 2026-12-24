@@ -12,28 +12,15 @@
       {{ range .Site.Params.social }}{{ if in (slice "Email" "GitHub" "LinkedIn") .name }}<a href="{{ .url | safeURL }}">{{ .name }}</a> {{ end }}{{ end }}</p>
     </div>
   </section>
-  <section class="pane wind" id="wind" aria-label="{{ i18n "wind_title" }}">
-    {{ partial "site/prompt.html" (dict "cmd" (i18n "wind_cmd")) }}
-    <div class="field" id="field"><canvas aria-hidden="true"></canvas></div>
-    <p class="meter"><span>{{ i18n "wind_energy" }} <span id="bar" aria-hidden="true"></span> <output id="yield"></output></span> <span>{{ i18n "wind_from" }} <output id="deg"></output></span></p>
-    <p class="row"><button class="btn" id="opt" type="button">{{ i18n "wind_optimize" }}</button><button class="lnk" id="turn" type="button">{{ i18n "wind_turn" }}</button><button class="lnk" id="pause" type="button">{{ i18n "wind_pause" }}</button></p>
-    <p class="dim note">{{ i18n "wind_help" }}</p>
+  <section class="pane">
+    {{ partial "site/prompt.html" (dict "cmd" (i18n "sql_home")) }}
+    {{ partial "site/table.html" $best }}
+    {{ range first 1 $best }}<p class="more"><a href="{{ .CurrentSection.RelPermalink }}">{{ i18n "all_presentations" }}</a></p>{{ end }}
+  </section>
+  <section class="pane">
+    {{ partial "site/prompt.html" (dict "cmd" (i18n "log_home")) }}
+    {{ partial "site/log.html" (dict "items" (first 2 .Site.Data.resume) "lang" .Site.Language.Lang) }}
+    <p class="more"><a href="{{ $resume.RelPermalink }}">{{ i18n "full_resume" }}</a></p>
   </section>
 </div>
-<section class="block">
-  {{ partial "site/prompt.html" (dict "cmd" (i18n "sql_home")) }}
-  {{ partial "site/table.html" $best }}
-  {{ range first 1 $best }}<p><a href="{{ .CurrentSection.RelPermalink }}">{{ i18n "all_presentations" }}</a></p>{{ end }}
-</section>
-<section class="block">
-  {{ partial "site/prompt.html" (dict "cmd" (i18n "log_home")) }}
-  {{ partial "site/log.html" (dict "items" (first 2 .Site.Data.resume) "lang" .Site.Language.Lang) }}
-  <p><a href="{{ $resume.RelPermalink }}">{{ i18n "full_resume" }}</a></p>
-</section>
-{{ end }}
-{{ define "scripts" }}
-{{ $s := dict "optimize" (i18n "wind_optimize") "optimizing" (i18n "wind_optimizing") "pause" (i18n "wind_pause") "resume" (i18n "wind_resume") "turbine" (i18n "wind_turbine") "names" (split (i18n "wind_names") ",") }}
-<script type="application/json" id="wind-text">{{ $s | jsonify | safeJS }}</script>
-{{ $js := resources.Get "js/wind.js" | minify | fingerprint }}
-<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
 {{ end }}

@@ -45,7 +45,6 @@ O site fica em <http://localhost:1313/>. Use `hugo server -D` para ver também o
 | `i18n/` | Textos traduzidos dos layouts |
 | `assets/css/site.css` | Estilos |
 | `assets/js/terminal.js` | Linha de comando: comandos, SQL e autocompletar |
-| `assets/js/wind.js` | Campo de vento da página inicial |
 | `static/` | Slides, capas, fontes e ícones |
 | `PRODUCT.md` | Público e objetivos do site |
 

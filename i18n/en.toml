@@ -61,33 +61,9 @@ other = "git log --graph -2 resume"
 [try_label]
 other = "Type a command, or tap one:"
 [chips]
-other = "help,ls,git log,wind,lang"
+other = "help,ls,git log,lang"
 [input_label]
 other = "Command line"
-[wind_cmd]
-other = "./wind"
-[wind_title]
-other = "Interactive wind field"
-[wind_help]
-other = "From my master’s: algorithms that position wind turbines. Drag a turbine; in pink, the air it slows down. Simplified simulation."
-[wind_energy]
-other = "energy"
-[wind_from]
-other = "wind"
-[wind_turn]
-other = "Turn wind"
-[wind_optimize]
-other = "Optimize positions"
-[wind_optimizing]
-other = "Optimizing"
-[wind_pause]
-other = "Pause"
-[wind_resume]
-other = "Resume"
-[wind_turbine]
-other = "Turbine {n}, gets {p}% of the wind. Use the arrow keys to move it."
-[wind_names]
-other = "north,northeast,east,southeast,south,southwest,west,northwest"
 [t_unknown]
 other = "{x}: command not found. Type help to see the list."
 [t_nofile]
@@ -120,8 +96,6 @@ other = "queries the talks"
 other = "shows the career history"
 [h_pdf]
 other = "opens the résumé as a PDF"
-[h_wind]
-other = "goes to the wind field"
 [h_lang]
 other = "switches the language"
 [h_clear]

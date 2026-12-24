@@ -3,7 +3,6 @@
 const $ = (s, r = document) => r.querySelector(s);
 const D = JSON.parse($('#data').textContent), T = D.t;
 const log = $('#log'), input = $('#in');
-const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const say = (s, x = '') => s.replace('{x}', x);
 const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -59,7 +58,7 @@ const cv = () => D.files.find(f => /^git/.test(f.c));
 
 const help = () => [el('dl', { className: 'help' }, ...[
   ['ls', T.h_ls], [`cat ${D.files[0].f}`, T.h_cat], [`cd ${D.files[0].f.replace(/\.\w+$/, '')}`, T.h_cd], [L('abrir docker', 'open docker'), T.h_open],
-  [L('select * from palestras;', 'select * from talks;'), T.h_sql], ['git log', T.h_git], ['pdf', T.h_pdf], [L('vento', 'wind'), T.h_wind], [L('idioma', 'lang'), T.h_lang], [L('limpar', 'clear'), T.h_clear]
+  [L('select * from palestras;', 'select * from talks;'), T.h_sql], ['git log', T.h_git], ['pdf', T.h_pdf], [L('idioma', 'lang'), T.h_lang], [L('limpar', 'clear'), T.h_clear]
 ].flatMap(([c, d]) => [el('dt', { textContent: c }), el('dd', { textContent: d })]))];
 
 const C = {
@@ -70,12 +69,11 @@ const C = {
   open: a => { const t = talk(a); if (t) { window.open(t.s, '_blank', 'noopener'); return [text(say(T.t_open, t.title))]; } const f = file(a); if (f) return go(f.u); throw say(T.t_which, D.talks.map(t => t.id).join(', ')); },
   git: a => { if (!/^log\b/.test(a)) throw say(T.t_unknown, `git ${a}`.trim()); return page(cv().u, 'git log'); },
   pdf: () => { window.open(D.pdf, '_blank', 'noopener'); return [text(say(T.t_open, 'PDF'))]; },
-  wind: () => { const w = $('#wind'); if (!w) return go(D.home + '#wind'); w.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); return []; },
   lang: () => go(D.other || D.home),
   clear: () => { log.replaceChildren(); $('#out').hidden = true; scrollTo(0, 0); return null; },
   sudo: () => { throw T.t_sudo; },
 };
-const ALIAS = { ajuda: 'help', '?': 'help', abrir: 'open', vento: 'wind', './vento': 'wind', './wind': 'wind', idioma: 'lang', limpar: 'clear', cls: 'clear', cv: 'pdf', dir: 'ls', less: 'cat' };
+const ALIAS = { ajuda: 'help', '?': 'help', abrir: 'open', idioma: 'lang', limpar: 'clear', cls: 'clear', cv: 'pdf', dir: 'ls', less: 'cat' };
 
 const past = []; let at = 0;
 async function run(line) {
@@ -90,10 +88,10 @@ async function run(line) {
   } catch (e) { out = [text(typeof e === 'string' ? e : String(e), 'err')]; }
   if (out === null) return;
   entry.append(...out); log.append(entry);
-  if (ALIAS[k] !== 'wind' && k !== 'wind') entry.scrollIntoView({ block: entry.offsetHeight > innerHeight - 160 ? 'start' : 'nearest' });
+  entry.scrollIntoView({ block: entry.offsetHeight > innerHeight - 160 ? 'start' : 'nearest' });
 }
 
-const words = () => [...(D.en ? ['help', 'ls', 'cat ', 'cd ', 'open ', 'select ', 'git log', 'pdf', 'wind', 'lang', 'clear', 'whoami'] : ['ajuda', 'ls', 'cat ', 'cd ', 'abrir ', 'select ', 'git log', 'pdf', 'vento', 'idioma', 'limpar', 'whoami'])];
+const words = () => [...(D.en ? ['help', 'ls', 'cat ', 'cd ', 'open ', 'select ', 'git log', 'pdf', 'lang', 'clear', 'whoami'] : ['ajuda', 'ls', 'cat ', 'cd ', 'abrir ', 'select ', 'git log', 'pdf', 'idioma', 'limpar', 'whoami'])];
 $('#cli').onsubmit = e => { e.preventDefault(); const v = input.value; input.value = ''; run(v); };
 input.onkeydown = e => {
   if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { if (!past.length) return; e.preventDefault(); at = Math.max(0, Math.min(past.length, at + (e.key === 'ArrowUp' ? -1 : 1))); input.value = past[at] || ''; }

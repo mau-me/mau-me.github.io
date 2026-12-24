@@ -61,33 +61,9 @@ other = "git log --graph -2 curriculo"
 [try_label]
 other = "Digite um comando ou toque em um:"
 [chips]
-other = "ajuda,ls,git log,vento,idioma"
+other = "ajuda,ls,git log,idioma"
 [input_label]
 other = "Linha de comando"
-[wind_cmd]
-other = "./vento"
-[wind_title]
-other = "Campo de vento interativo"
-[wind_help]
-other = "Do meu mestrado: algoritmos que posicionam turbinas eólicas. Arraste uma turbina; em rosa, o ar que ela deixa mais lento. Simulação simplificada."
-[wind_energy]
-other = "energia"
-[wind_from]
-other = "vento"
-[wind_turn]
-other = "Girar vento"
-[wind_optimize]
-other = "Otimizar posições"
-[wind_optimizing]
-other = "Otimizando"
-[wind_pause]
-other = "Pausar"
-[wind_resume]
-other = "Retomar"
-[wind_turbine]
-other = "Turbina {n}, recebe {p}% do vento. Use as setas para mover."
-[wind_names]
-other = "norte,nordeste,leste,sudeste,sul,sudoeste,oeste,noroeste"
 [t_unknown]
 other = "{x}: comando não encontrado. Digite ajuda para ver a lista."
 [t_nofile]
@@ -120,8 +96,6 @@ other = "consulta as apresentações"
 other = "mostra a trajetória"
 [h_pdf]
 other = "abre o currículo em PDF"
-[h_wind]
-other = "vai para o campo de vento"
 [h_lang]
 other = "troca o idioma"
 [h_clear]
