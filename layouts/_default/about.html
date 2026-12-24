@@ -1,0 +1,5 @@
+{{ define "main" }}
+{{ partial "site/head.html" (dict "h" .Title "p" .Params.intro) }}
+<section class="wrap split">{{ partial "site/avatar.html" (dict "page" . "class" "face") }}<div class="prose">{{ .Content }}</div></section>
+<section class="wrap"><h2>{{ i18n "education" }}</h2>{{ partial "site/timeline.html" (dict "items" .Site.Data.resume.education "lang" .Site.Language.Lang) }}</section>
+{{ end }}

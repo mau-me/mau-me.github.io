@@ -1,6 +1,7 @@
 +++
 title = "Contact"
 slug = "contact"
+layout = "contact" # A lista vem de params.social, no config.toml
 +++
 
-Feel free to get in touch. You can find me on [LinkedIn](https://www.linkedin.com/in/mau-me/), [GitHub](https://github.com/mau-me), or send me an [email](mailto:mauriciosm95@gmail.com).
+Feel free to get in touch about a project, a talk or a job.

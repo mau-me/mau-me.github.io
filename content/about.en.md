@@ -1,7 +1,9 @@
 +++
 title = "About"
 description = "Meet Mauricio Menezes, a software developer focused on back-end development."
-aliases = ["about-us", "about-hugo", "contact"]
+aliases = ["about-us", "about-hugo"]
+layout = "about"
+intro = "Maume comes from Mauricio and Menezes."
 +++
 
 My name is Mauricio Menezes. I am a software developer with a passion for creating innovative solutions. I have experience in various programming languages and frameworks, and I enjoy working mainly with back-end development.

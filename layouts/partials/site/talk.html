@@ -1,0 +1,5 @@
+<li>
+  {{ partial "site/cover.html" (dict "page" . "sizes" "(max-width: 860px) 110px, 200px" "lazy" true) }}
+  <div><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Description }}</p>{{ partial "site/meta.html" . }}</div>
+  <div class="row"><a class="btn ghost" href="{{ .Params.externalLink | relURL }}" target="_blank" rel="noopener" aria-label="{{ i18n "open_slides" }}: {{ .Title }}">{{ i18n "open_slides" }}</a></div>
+</li>

@@ -1,2 +1,62 @@
+[skip]
+other = "Skip to content"
+[nav_label]
+other = "Main"
+[theme_toggle]
+other = "Toggle light and dark theme"
+[switch_language]
+other = "Mudar para português"
+[presentations]
+other = "Presentations"
 [presentation_details]
 other = "View details"
+[open_slides]
+other = "Open slides"
+[written_part]
+other = "Read the written part"
+[slide_cover]
+other = "Slide cover"
+[all_presentations]
+other = "All presentations"
+[see_presentations]
+other = "See presentations"
+[download_resume]
+other = "Download résumé"
+[download_pdf]
+other = "Download as PDF"
+[full_resume]
+other = "See full résumé"
+[experience]
+other = "Experience"
+[education]
+other = "Education"
+[portrait]
+other = "Photo of Mauricio Menezes"
+[not_found]
+other = "Page not found"
+[not_found_text]
+other = "The address may have changed. Presentations, résumé and contact are still in the menu."
+[go_home]
+other = "Go to the home page"
+[since_to]
+other = "to"
+[home_intro]
+other = "Backend developer in Salvador, Brazil. What I learn becomes a talk for the community: Docker, Git, computer vision."
+[wind_captured]
+other = "of the energy captured"
+[wind_help]
+other = "This wind comes from my master’s, on algorithms that position wind turbines. Drag a turbine or turn the wind: behind each one the air slows down, and any turbine there generates less. It is a simplified simulation."
+[wind_from]
+other = "Wind from"
+[wind_optimize]
+other = "Optimize positions"
+[wind_optimizing]
+other = "Optimizing"
+[wind_pause]
+other = "Pause wind"
+[wind_resume]
+other = "Resume wind"
+[wind_turbine]
+other = "Turbine {n}, gets {p}% of the wind. Use the arrow keys to move it."
+[wind_names]
+other = "north,northeast,east,southeast,south,southwest,west,northwest"

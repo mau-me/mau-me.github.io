@@ -1,0 +1,8 @@
+{{ define "main" }}
+{{ $a := slice (dict "url" (.Params.externalLink | relURL) "text" (i18n "open_slides")) }}
+{{ with .Params.writtenPart }}{{ $a = $a | append (dict "url" . "text" (i18n "written_part") "ghost" true) }}{{ end }}
+{{ partial "site/head.html" (dict "h" .Title "p" .Description "actions" $a) }}
+<section class="wrap lead">{{ partial "site/cover.html" (dict "page" . "sizes" "(max-width: 860px) 100vw, 660px") }}
+  <div class="prose">{{ .Content }}{{ partial "site/meta.html" . }}<p>{{ .Date.Year }}</p><p><a href="{{ .CurrentSection.RelPermalink }}">{{ i18n "all_presentations" }}</a></p></div>
+</section>
+{{ end }}

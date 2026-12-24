@@ -8,6 +8,18 @@ enableEmoji = true
 # O site não usa categorias, tags, séries nem autores
 disableKinds = ["taxonomy", "term"]
 
+# As capas também ficam disponíveis em assets/covers, para o Hugo gerar versões leves
+[module]
+[[module.mounts]]
+source = "static"
+target = "static"
+[[module.mounts]]
+source = "assets"
+target = "assets"
+[[module.mounts]]
+source = "static/images/presentations"
+target = "assets/covers"
+
 [markup.highlight]
 noClasses = false
 
@@ -33,7 +45,7 @@ maxSeeAlsoItems = 5
 # Custom CSS
 customCSS = []
 # Custom SCSS, file path is relative to Hugo's asset folder (default: {your project root}/assets)
-customSCSS = ["scss/custom.scss"]
+customSCSS = []
 
 # Custom JS
 customJS = []
@@ -120,7 +132,7 @@ target = "_blank"
 rel = "noopener"
 
 [[params.social]]
-name = "Github"
+name = "GitHub"
 icon = "fa fa-2x fa-github"
 weight = 2
 url = "https://github.com/mau-me/"

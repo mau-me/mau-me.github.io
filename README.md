@@ -2,7 +2,7 @@
 
 Site pessoal de Mauricio Menezes, em português e inglês: <https://mau-me.github.io/>
 
-Feito com [Hugo](https://gohugo.io/) e o tema [hugo-coder](https://github.com/luizdepra/hugo-coder), que está copiado em `themes/`.
+Feito com [Hugo](https://gohugo.io/) e visual próprio, em `layouts/` e `assets/`. O tema [hugo-coder](https://github.com/luizdepra/hugo-coder), copiado em `themes/`, ainda fornece as metatags e os links de RSS.
 
 ## Rodar localmente
 
@@ -29,6 +29,8 @@ O site fica em <http://localhost:1313/>. Use `hugo server -D` para ver também o
    - `translationKey`: o mesmo valor nas duas, para a troca de idioma funcionar.
    - `featuredImage`: `/images/presentations/minha_apresentacao.png`
    - `externalLink`: `/presentations/minha_apresentacao.html`
+   - `slides`: o número de slides.
+   - `event`, `writtenPart` e `featured` (opcionais): onde foi apresentada, o link da parte escrita e se aparece na página inicial.
    - `draft`: `false`, para publicar.
 5. Escreva o texto da página de detalhes abaixo dos campos.
 
@@ -38,10 +40,13 @@ O site fica em <http://localhost:1313/>. Use `hugo server -D` para ver também o
 | --- | --- |
 | `config.toml` | Menus, redes sociais e idiomas |
 | `content/` | Páginas; as em inglês terminam em `.en.md` |
-| `layouts/` | Ajustes sobre os templates do tema |
+| `data/resume.yaml` | Experiência e formação, nos dois idiomas |
+| `layouts/` | Templates das páginas |
 | `i18n/` | Textos traduzidos dos layouts |
-| `assets/scss/custom.scss` | Estilos próprios |
-| `static/` | Slides, capas e ícones |
+| `assets/css/site.css` | Estilos |
+| `assets/js/wind.js` | Campo de vento da página inicial |
+| `static/` | Slides, capas, fontes e ícones |
+| `PRODUCT.md` | Público e objetivos do site |
 
 ## Deploy
 

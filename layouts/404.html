@@ -1,0 +1,4 @@
+{{ define "title" }}{{ i18n "not_found" }} · {{ .Site.Title }}{{ end }}
+{{ define "main" }}
+<div class="head"><div class="wrap"><h1>{{ i18n "not_found" }}</h1><p>{{ i18n "not_found_text" }}</p><div class="row"><a class="btn" href="{{ .Site.Home.RelPermalink }}">{{ i18n "go_home" }}</a></div></div></div>
+{{ end }}

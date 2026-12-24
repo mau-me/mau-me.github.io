@@ -1,0 +1,4 @@
+{{ $p := slice }}
+{{ with .Params.event }}{{ $p = $p | append . }}{{ end }}
+{{ with .Params.slides }}{{ $p = $p | append (printf "%d slides" .) }}{{ end }}
+{{ with $p }}<p class="meta">{{ delimit . ", " }}</p>{{ end }}
