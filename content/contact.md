@@ -1,6 +1,7 @@
 +++
 title = "Contato"
 slug = "contact"
+layout = "contact" # A lista vem de params.social, no config.toml
 +++
 
-Sinta-se à vontade para entrar em contato. Você pode me encontrar no [LinkedIn](https://www.linkedin.com/in/mau-me/), [GitHub](https://github.com/mau-me), ou enviar um [email](mailto:mauriciosm95@gmail.com).
+Sinta-se à vontade para entrar em contato sobre um projeto, uma palestra ou uma vaga.

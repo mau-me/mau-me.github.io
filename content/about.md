@@ -2,7 +2,9 @@
 title = "Sobre Mim"
 description = "Conheça Mauricio Menezes, desenvolvedor de software com foco em back-end e interesse em cloud e dados."
 date = "2019-02-28"
-aliases = ["about-us", "about-hugo", "contact"]
+aliases = ["about-us", "about-hugo"]
+layout = "about"
+intro = "Maume é a junção de Mauricio e Menezes."
 +++
 
 Olá! Meu nome é Mauricio Menezes e sou um desenvolvedor de software apaixonado por criar soluções inovadoras. Tenho experiência em várias linguagens de programação e frameworks e gosto de trabalhar principalmente com desenvolvimento de back-end.

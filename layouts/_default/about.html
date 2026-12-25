@@ -1,0 +1,7 @@
+{{ define "main" }}
+{{ partial "site/prompt.html" (dict "cmd" (partial "site/cmd.html" .)) }}
+<div class="split">
+  <div><h1>{{ .Title }}</h1><p class="lede">{{ .Params.intro }}</p><div class="prose">{{ .Content }}</div></div>
+  {{ partial "site/avatar.html" (dict "page" . "class" "face") }}
+</div>
+{{ end }}

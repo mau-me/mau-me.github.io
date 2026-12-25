@@ -1,0 +1,26 @@
+{{ define "main" }}
+{{ $best := (where .Site.RegularPages "Params.featured" true).ByDate.Reverse }}
+{{ $resume := .Site.GetPage "/resume" }}
+<div class="panes">
+  <section class="pane who">
+    {{ partial "site/prompt.html" (dict "cmd" "whoami" "class" "type") }}
+    <div class="reveal">
+      {{ partial "site/avatar.html" (dict "page" . "class" "avatar") }}
+      <h1>{{ .Site.Params.author }}</h1>
+      <p class="intro">{{ i18n "home_intro" }}</p>
+      <p class="row"><a class="btn" href="{{ $resume.Params.pdf }}" target="_blank" rel="noopener">{{ i18n "download_resume" }}</a>
+      {{ range .Site.Params.social }}{{ if in (slice "Email" "GitHub" "LinkedIn") .name }}<a href="{{ .url | safeURL }}">{{ .name }}</a> {{ end }}{{ end }}</p>
+    </div>
+  </section>
+  <section class="pane">
+    {{ partial "site/prompt.html" (dict "cmd" (i18n "sql_home")) }}
+    {{ partial "site/table.html" $best }}
+    {{ range first 1 $best }}<p class="more"><a href="{{ .CurrentSection.RelPermalink }}">{{ i18n "all_presentations" }}</a></p>{{ end }}
+  </section>
+  <section class="pane">
+    {{ partial "site/prompt.html" (dict "cmd" (i18n "log_home")) }}
+    {{ partial "site/log.html" (dict "items" (first 2 .Site.Data.resume) "lang" .Site.Language.Lang) }}
+    <p class="more"><a href="{{ $resume.RelPermalink }}">{{ i18n "full_resume" }}</a></p>
+  </section>
+</div>
+{{ end }}

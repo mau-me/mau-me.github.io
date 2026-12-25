@@ -1,0 +1,4 @@
+<picture>
+  <source srcset="{{ "images/profile-still.webp" | relURL }}" media="(prefers-reduced-motion: reduce)">
+  <img class="{{ .class }}" src="{{ .page.Site.Params.avatarURL | relURL }}" width="400" height="400" alt="{{ i18n "portrait" }}">
+</picture>

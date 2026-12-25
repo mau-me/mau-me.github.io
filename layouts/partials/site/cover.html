@@ -1,0 +1,11 @@
+{{/* Capa em WebP, em dois tamanhos. O original fica em static/images/presentations/ */}}
+{{ $alt := printf "%s: %s" (i18n "slide_cover") .page.Title }}
+{{ with .page.Params.featuredImage }}
+{{ $img := resources.Get (printf "covers/%s" (path.Base .)) }}
+{{ if $img }}
+{{ $s := $img.Resize "480x webp q82" }}{{ $l := $img.Resize "1200x webp q82" }}
+<img class="cover" src="{{ $l.RelPermalink }}" srcset="{{ $s.RelPermalink }} 480w, {{ $l.RelPermalink }} 1200w" sizes="{{ $.sizes }}" width="1200" height="675" alt="{{ $alt }}"{{ if $.lazy }} loading="lazy"{{ end }}>
+{{ else }}
+<img class="cover" src="{{ . | relURL }}" width="1200" height="675" alt="{{ $alt }}">
+{{ end }}
+{{ end }}

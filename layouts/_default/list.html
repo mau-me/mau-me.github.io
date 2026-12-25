@@ -1,0 +1,7 @@
+{{ define "main" }}
+{{ partial "site/prompt.html" (dict "cmd" "ls") }}
+<h1>{{ .Title }}</h1>
+<div class="prose">{{ .Content }}
+  <ul>{{ range .Pages }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+</div>
+{{ end }}

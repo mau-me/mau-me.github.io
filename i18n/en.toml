@@ -1,2 +1,104 @@
+[skip]
+other = "Skip to content"
+[nav_label]
+other = "Main"
+[switch_language]
+other = "Mudar para português"
 [presentation_details]
 other = "View details"
+[open_slides]
+other = "Open slides"
+[slides_n]
+other = "{n} slides"
+[written_part]
+other = "Read the written part"
+[slide_cover]
+other = "Slide cover"
+[all_presentations]
+other = "All presentations"
+[download_resume]
+other = "Download résumé"
+[download_pdf]
+other = "Download as PDF"
+[full_resume]
+other = "See full résumé"
+[work]
+other = "work"
+[study]
+other = "education"
+[portrait]
+other = "Photo of Mauricio Menezes"
+[not_found]
+other = "Page not found"
+[not_found_text]
+other = "The address may have changed. Everything here is in the menu, or type help."
+[go_home]
+other = "Go to the home page"
+[home]
+other = "home"
+[user]
+other = "guest"
+[home_intro]
+other = "Backend developer in Salvador, Brazil. What I learn becomes a talk for the community: Docker, Git, computer vision."
+[col_title]
+other = "title"
+[col_event]
+other = "event"
+[col_year]
+other = "year"
+[col_slides]
+other = "slides"
+[rows]
+other = "({n} rows)"
+[sql_home]
+other = "select title, event, year, slides from talks where featured = 1;"
+[sql_hint]
+other = "The query is real. Try:"
+[sql_try]
+other = "select title, slides from talks where slides > 30 order by slides desc;"
+[log_home]
+other = "git log --graph -2 resume"
+[try_label]
+other = "Type a command, or tap one:"
+[chips]
+other = "help,ls,git log,lang"
+[input_label]
+other = "Command line"
+[t_unknown]
+other = "{x}: command not found. Type help to see the list."
+[t_nofile]
+other = "{x}: file not found. Type ls to see what is here."
+[t_column]
+other = "column \"{x}\" does not exist. Columns: title, event, year, slides, id, featured."
+[t_table]
+other = "table \"{x}\" does not exist. The only table is talks."
+[t_syntax]
+other = "syntax error. Example: select title from talks where year = 2025;"
+[t_open]
+other = "Opening {x} in a new tab."
+[t_which]
+other = "Which talk? Use: open docker. Options: {x}."
+[t_sudo]
+other = "guest is not in the sudoers file."
+[t_net]
+other = "Could not load {x}. Check your connection and try again."
+[h_ls]
+other = "lists what is on the site"
+[h_cat]
+other = "shows a page right here"
+[h_cd]
+other = "goes to a page"
+[h_open]
+other = "opens the slides of a talk"
+[h_sql]
+other = "queries the talks"
+[h_git]
+other = "shows the career history"
+[h_pdf]
+other = "opens the résumé as a PDF"
+[h_lang]
+other = "switches the language"
+[h_clear]
+other = "clears the screen"
+[placeholder]
+other = "type help"

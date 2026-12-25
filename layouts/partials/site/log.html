@@ -1,0 +1,5 @@
+{{/* Trajetória como git log --graph. Recebe dict "items" e "lang" */}}
+{{ $k := slicestr .lang 0 2 }}
+<ol class="log">{{ range $i, $e := .items }}{{ with index $e $k }}
+  <li class="{{ $e.kind }}"><h2>{{ .title }}</h2><p class="ref">({{ i18n $e.kind }}) <span>{{ .when }}</span></p><p>{{ .text }}</p></li>{{ end }}{{ end }}
+</ol>

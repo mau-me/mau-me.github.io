@@ -1,0 +1,13 @@
+{{ define "main" }}
+{{ partial "site/prompt.html" (dict "cmd" (printf "cat %s.md" (path.BaseName .Params.externalLink))) }}
+<h1>{{ .Title }}</h1>
+<p class="lede">{{ .Description }}</p>
+<p class="row"><a class="btn" href="{{ .Params.externalLink | relURL }}" target="_blank" rel="noopener">{{ i18n "open_slides" }}</a>{{ with .Params.writtenPart }}<a href="{{ . }}" target="_blank" rel="noopener">{{ i18n "written_part" }}</a>{{ end }}</p>
+<div class="split wide">
+  <div class="prose">{{ .Content }}
+    <dl class="rec">{{ with .Params.event }}<dt>{{ i18n "col_event" }}</dt><dd>{{ . }}</dd>{{ end }}<dt>{{ i18n "col_year" }}</dt><dd>{{ .Date.Year }}</dd>{{ with .Params.slides }}<dt>{{ i18n "col_slides" }}</dt><dd>{{ . }}</dd>{{ end }}</dl>
+    <p><a href="{{ .CurrentSection.RelPermalink }}">{{ i18n "all_presentations" }}</a></p>
+  </div>
+  {{ partial "site/cover.html" (dict "page" . "sizes" "(max-width: 900px) 100vw, 560px") }}
+</div>
+{{ end }}

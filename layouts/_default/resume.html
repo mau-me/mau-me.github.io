@@ -1,0 +1,7 @@
+{{ define "main" }}
+{{ partial "site/prompt.html" (dict "cmd" (partial "site/cmd.html" .)) }}
+<h1>{{ .Title }}</h1>
+<p class="lede">{{ .Content | plainify }}</p>
+<p class="row"><a class="btn" href="{{ .Params.pdf }}" target="_blank" rel="noopener">{{ i18n "download_pdf" }}</a></p>
+{{ partial "site/log.html" (dict "items" .Site.Data.resume "lang" .Site.Language.Lang) }}
+{{ end }}

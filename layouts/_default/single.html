@@ -1,0 +1,5 @@
+{{ define "main" }}
+{{ partial "site/prompt.html" (dict "cmd" (partial "site/cmd.html" .)) }}
+<h1>{{ .Title }}</h1>
+<div class="prose">{{ .Content }}</div>
+{{ end }}

@@ -1,34 +1,10 @@
-{{ define "title" }}
-{{ .Title }} · {{ .Site.Title }}
-{{ end }}
-{{ define "content" }}
-<section class="container list">
-  <header>
-    <h1 class="title">
-      <a class="title-link" href="{{ .Permalink | safeURL }}">
-        {{- if eq .Kind "term" -}}
-        {{- i18n .Data.Plural 1 | title -}}
-        {{- print ": " -}}
-        {{- end -}}
-        {{- i18n (lower .Title) | default .Title | title -}}
-      </a>
-    </h1>
-  </header>
-  <ul class="presentations-list">
-    {{- range .Paginator.Pages -}}
-    {{- $title := .Title -}}
-    <li class="presentation-item">
-      <a href="{{ .Params.externalLink | safeURL }}" target="_blank" rel="noopener" class="presentation-link">
-        {{ with .Params.featuredImage }}
-        <img src="{{ . | relURL }}" alt="{{ $title }}" class="presentation-cover" />
-        {{ end }}
-        <h2 class="presentation-title">{{ .Title }}</h2>
-        <p class="presentation-description">{{ .Description }}</p>
-      </a>
-      <a href="{{ .RelPermalink }}" class="presentation-details" aria-label="{{ i18n "presentation_details" }}: {{ .Title }}">{{ i18n "presentation_details" }}</a>
-    </li>
-    {{- end -}}
-  </ul>
-  {{ partial "pagination.html" . }}
-</section>
+{{ define "main" }}
+{{ partial "site/prompt.html" (dict "cmd" (partial "site/cmd.html" .)) }}
+<h1>{{ .Title }}</h1>
+<p class="lede">{{ .Content | plainify }}</p>
+<div class="split wide">
+  <div>{{ partial "site/table.html" .RegularPages.ByDate.Reverse }}
+  <p class="sqltry"><span class="dim">{{ i18n "sql_hint" }}</span> <button class="lnk" type="button" data-cmd="{{ i18n "sql_try" }}">{{ i18n "sql_try" }}</button></p></div>
+  {{ range first 1 .RegularPages.ByDate.Reverse }}<div class="preview" aria-hidden="true"><img class="cover" id="preview" src="{{ partial "site/coverurl.html" . }}" width="1200" height="675" alt=""></div>{{ end }}
+</div>
 {{ end }}
